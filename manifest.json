@@ -1,0 +1,44 @@
+{
+  "manifest_version": "0.2",
+  "name": "discogs-plugin",
+  "display_name": "Discogs",
+  "version": "1.0.0",
+  "description": "Search the Discogs music database and manage your vinyl collection and wantlist.",
+  "long_description": "Search millions of releases, artists, and labels on Discogs. Browse your collection, check its value, manage folders, and maintain your wantlist. Requires a Discogs Personal Access Token.",
+  "author": {
+    "name": "Project Fusion"
+  },
+  "license": "MIT",
+  "keywords": ["discogs", "vinyl", "music", "collection", "wantlist", "mcp"],
+  "server": {
+    "type": "node",
+    "entry_point": "dist/server.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/dist/server.js"],
+      "env": {
+        "DISCOGS_TOKEN": "${user_config.discogs_token}"
+      }
+    }
+  },
+  "user_config": {
+    "discogs_token": {
+      "type": "string",
+      "title": "Discogs Personal Access Token",
+      "description": "Generate at discogs.com/settings/developers",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "tools": [
+    { "name": "discogs_search", "description": "Search releases, artists, or labels" },
+    { "name": "discogs_release", "description": "Get release details with tracklist and prices" },
+    { "name": "discogs_collection_list", "description": "List releases in your collection" },
+    { "name": "discogs_collection_add", "description": "Add a release to your collection" },
+    { "name": "discogs_collection_value", "description": "Get estimated collection value" },
+    { "name": "discogs_collection_folders", "description": "List collection folders" },
+    { "name": "discogs_wantlist_list", "description": "List your wantlist" },
+    { "name": "discogs_wantlist_add", "description": "Add a release to your wantlist" },
+    { "name": "discogs_wantlist_remove", "description": "Remove a release from your wantlist" }
+  ]
+}

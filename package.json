@@ -1,0 +1,36 @@
+{
+  "name": "discogs-plugin",
+  "version": "1.0.0",
+  "description": "MCP server for Discogs API — search releases, manage your vinyl collection and wantlist",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "discogs-plugin": "dist/server.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "dev": "tsx watch src/server.ts"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "discogs",
+    "vinyl",
+    "music",
+    "collection",
+    "wantlist"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.6.1",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

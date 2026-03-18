@@ -1,0 +1,9 @@
+src/
+node_modules/typescript/
+node_modules/tsx/
+node_modules/@types/
+node_modules/esbuild/
+node_modules/@esbuild/
+tsconfig.json
+*.ts.map
+*.d.ts.map
