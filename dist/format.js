@@ -77,18 +77,32 @@ export function formatCollection(data) {
     lines.push(`\nPage ${p.page}/${p.pages} (${p.items} items total)`);
     return lines.join('\n');
 }
-/** Format wantlist items as readable text. */
+/** Format wantlist items as a markdown table. Notes column appears only when present. */
 export function formatWantlist(data) {
     if (data.wants.length === 0)
         return 'Wantlist is empty.';
-    const lines = data.wants.map((item, i) => {
+    const esc = (s) => s.replaceAll('|', '\\|');
+    const hasNotes = data.wants.some(item => item.notes);
+    const header = ['#', 'Artist', 'Release', 'Year', 'Format', 'Added'];
+    if (hasNotes)
+        header.push('Notes');
+    const lines = [
+        `| ${header.join(' | ')} |`,
+        `| ${header.map(() => '---').join(' | ')} |`,
+    ];
+    data.wants.forEach((item, i) => {
         const r = item.basic_information;
-        const artists = r.artists.map(a => a.name).join(', ');
-        const format = r.formats.map(f => f.name).join(', ');
-        const added = item.date_added.slice(0, 10);
-        const note = item.notes ? ` — "${item.notes}"` : '';
-        const line = `${i + 1}. **${artists} — ${r.title}** (${r.year}) [${format}] — added ${added}${note}`;
-        return r.thumb ? `${line}\n   Thumb: ${r.thumb}` : line;
+        const row = [
+            String(i + 1),
+            esc(r.artists.map(a => a.name).join(', ')),
+            esc(r.title),
+            String(r.year),
+            esc(r.formats.map(f => f.name).join(', ')),
+            item.date_added.slice(0, 10),
+        ];
+        if (hasNotes)
+            row.push(item.notes ? esc(item.notes) : '');
+        lines.push(`| ${row.join(' | ')} |`);
     });
     const { pagination: p } = data;
     lines.push(`\nPage ${p.page}/${p.pages} (${p.items} items total)`);

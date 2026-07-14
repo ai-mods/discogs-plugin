@@ -113,7 +113,8 @@ server.registerTool('discogs_collection_list', {
 // ---------------------------------------------------------------------------
 server.registerTool('discogs_collection_add', {
     title: 'Add to Collection',
-    description: "Add a release to the user's Discogs collection.",
+    description: "Add a release to the user's Discogs collection. " +
+        'Discogs propagates writes asynchronously — the release may take a few seconds to appear in list results.',
     inputSchema: {
         release_id: z.number().int().describe('Discogs release ID to add'),
         folder_id: z.number().int().default(1).describe('Folder ID (1 = Uncategorized)'),
@@ -123,7 +124,13 @@ server.registerTool('discogs_collection_add', {
     try {
         await addToCollection(TOKEN, USERNAME, release_id, folder_id);
         return {
-            content: [{ type: 'text', text: `Release ${release_id} added to collection (folder ${folder_id}).` }],
+            content: [
+                {
+                    type: 'text',
+                    text: `Release ${release_id} added to collection (folder ${folder_id}). ` +
+                        'It may take a few seconds to appear in list results — do not re-add if it is not visible immediately.',
+                },
+            ],
         };
     }
     catch (error) {
@@ -179,7 +186,7 @@ server.registerTool('discogs_collection_folders', {
 // ---------------------------------------------------------------------------
 server.registerTool('discogs_wantlist_list', {
     title: 'List Wantlist',
-    description: "List releases on the user's Discogs wantlist.",
+    description: "List releases on the user's Discogs wantlist as a markdown table.",
     inputSchema: {
         sort: z.enum(['added', 'artist', 'title']).default('added').describe('Sort by'),
         sort_order: z.enum(['asc', 'desc']).default('desc').describe('Sort direction'),
@@ -206,7 +213,9 @@ server.registerTool('discogs_wantlist_list', {
 // ---------------------------------------------------------------------------
 server.registerTool('discogs_wantlist_add', {
     title: 'Add to Wantlist',
-    description: "Add a release to the user's Discogs wantlist.",
+    description: "Add a release to the user's Discogs wantlist. " +
+        'Discogs propagates writes asynchronously — the release may take a few seconds to appear in list results. ' +
+        'Notes can only be set when adding; to change notes on an existing entry, remove the release and re-add it.',
     inputSchema: {
         release_id: z.number().int().describe('Discogs release ID to add'),
         notes: z.string().optional().describe('Optional notes for this wantlist entry'),
@@ -216,7 +225,13 @@ server.registerTool('discogs_wantlist_add', {
     try {
         await addToWantlist(TOKEN, USERNAME, release_id, notes);
         return {
-            content: [{ type: 'text', text: `Release ${release_id} added to wantlist.` }],
+            content: [
+                {
+                    type: 'text',
+                    text: `Release ${release_id} added to wantlist. ` +
+                        'It may take a few seconds to appear in list results — do not re-add if it is not visible immediately.',
+                },
+            ],
         };
     }
     catch (error) {
@@ -228,7 +243,8 @@ server.registerTool('discogs_wantlist_add', {
 // ---------------------------------------------------------------------------
 server.registerTool('discogs_wantlist_remove', {
     title: 'Remove from Wantlist',
-    description: "Remove a release from the user's Discogs wantlist.",
+    description: "Remove a release from the user's Discogs wantlist. " +
+        'Discogs propagates writes asynchronously — the removal may take a few seconds to be reflected in list results.',
     inputSchema: {
         release_id: z.number().int().describe('Discogs release ID to remove'),
     },
@@ -237,7 +253,13 @@ server.registerTool('discogs_wantlist_remove', {
     try {
         await removeFromWantlist(TOKEN, USERNAME, release_id);
         return {
-            content: [{ type: 'text', text: `Release ${release_id} removed from wantlist.` }],
+            content: [
+                {
+                    type: 'text',
+                    text: `Release ${release_id} removed from wantlist. ` +
+                        'It may take a few seconds to disappear from list results — do not retry if it is still visible immediately.',
+                },
+            ],
         };
     }
     catch (error) {
