@@ -69,7 +69,7 @@ export function formatCollection(data) {
         const r = item.basic_information;
         const artists = r.artists.map(a => a.name).join(', ');
         const format = r.formats.map(f => f.name).join(', ');
-        const added = new Date(item.date_added).toLocaleDateString('de-DE');
+        const added = item.date_added.slice(0, 10);
         const line = `${i + 1}. **${artists} — ${r.title}** (${r.year}) [${format}] — added ${added}`;
         return r.thumb ? `${line}\n   Thumb: ${r.thumb}` : line;
     });
@@ -85,7 +85,7 @@ export function formatWantlist(data) {
         const r = item.basic_information;
         const artists = r.artists.map(a => a.name).join(', ');
         const format = r.formats.map(f => f.name).join(', ');
-        const added = new Date(item.date_added).toLocaleDateString('de-DE');
+        const added = item.date_added.slice(0, 10);
         const note = item.notes ? ` — "${item.notes}"` : '';
         const line = `${i + 1}. **${artists} — ${r.title}** (${r.year}) [${format}] — added ${added}${note}`;
         return r.thumb ? `${line}\n   Thumb: ${r.thumb}` : line;

@@ -28,7 +28,7 @@ Requires a [Discogs Personal Access Token](https://www.discogs.com/settings/deve
 
 ### Claude Desktop (Extension)
 
-Install `discogs-plugin-1.0.0.mcpb` via double-click. You will be prompted for your Discogs token (stored securely in OS keychain).
+Install `discogs-plugin.mcpb` from the [latest release](https://github.com/ai-mods/discogs-plugin/releases/latest) via double-click. You will be prompted for your Discogs token (stored securely in OS keychain).
 
 Or add to config manually:
 

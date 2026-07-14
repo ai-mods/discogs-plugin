@@ -32,7 +32,7 @@ import {
 
 const server = new McpServer({
   name: 'discogs-plugin',
-  version: '1.0.0',
+  version: '1.0.1',
 });
 
 /** Resolved at startup via validateToken. */

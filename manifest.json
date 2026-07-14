@@ -2,7 +2,7 @@
   "manifest_version": "0.2",
   "name": "discogs-plugin",
   "display_name": "Discogs",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Search the Discogs music database and manage your vinyl collection and wantlist.",
   "long_description": "Search millions of releases, artists, and labels on Discogs. Browse your collection, check its value, manage folders, and maintain your wantlist. Requires a Discogs Personal Access Token.",
   "author": {
